@@ -1,5 +1,12 @@
 # lx-music-desktop change log
 
+## 2026-11-08 — 发布 v2.12.7（Windows 安装包）
+
+- **版本递增**：`2.12.6` → `2.12.7`，本版仅含 2026-11-05 的酷狗概念版歌单与 Referer 风控两项修复，无其他功能变更。
+- **产物**：`lx-music-desktop-v2.12.7-x64-Setup.exe`（NSIS 安装包，`oneClick: false` 保留安装路径选择与桌面快捷方式）。
+- **升级兼容**：`appId` 与 `productName` 未变，安装包为同 app 升级，可在旧版基础上直接覆盖安装，无需卸载。用户数据存放在 `%APPDATA%\lx-music-desktop\LxDatas`（SQLite `lx.data.db` + `config_v2.json` + `user_api.json` + `data.json`），路径与安装目录解耦，升级不触碰，仅在首次新装时才创建。
+- **前置校验**：打包前确认安装目录 `D:\lxmusic\lx-music-desktop` 下无 `portable` 目录（存在时 `setUserDataPath` 会把数据改存到安装目录旁的 `portable/userData`，那种情况下换安装路径会丢数据）。
+
 ## 2026-11-05 — 支持酷狗概念版歌单链接导入
 
 - **背景**：上游长期未支持酷狗概念版（Kugou Lite）歌单。相关 issue [#776](https://github.com/lyswhut/lx-music-desktop/issues/776)（2022）、[#1735](https://github.com/lyswhut/lx-music-desktop/issues/1735)（2023）、[#2401](https://github.com/lyswhut/lx-music-desktop/issues/2401)（2025）均为 open 状态，作者在 [#2246](https://github.com/lyswhut/lx-music-desktop/issues/2246) 明确回复"目前不支持打开酷狗概念版的歌单"。
