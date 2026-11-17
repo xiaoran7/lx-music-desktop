@@ -7,3 +7,5 @@
 现象 + 根因 + 修法/规避。
 
 相关：`../lx-music-sync-server`（该模块对接的同步服务器）。
+
+- 桌面与移动端独立验收。客户端连接和双服务部署流程见 [SERVER-SETUP.md](SERVER-SETUP.md)。
